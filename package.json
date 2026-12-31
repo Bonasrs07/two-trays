@@ -1,0 +1,40 @@
+{
+  "name": "two-trays",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Demo: restaurant orders that keep working offline and agree again when the connection returns",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "demo": "npm install && npm run build && npm run serve",
+    "build": "tsc --noEmit && vite build && vite build --mode server",
+    "serve": "wrangler d1 migrations apply two-trays --local && wrangler pages dev --port 8787",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:browser": "playwright test",
+    "deploy": "npm run build && wrangler d1 migrations apply two-trays --remote && wrangler pages deploy --branch main"
+  },
+  "dependencies": {
+    "@fontsource-variable/overpass": "^6.0.2",
+    "idb": "^8.0.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@cloudflare/workers-types": "^5.20261227.1",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "fake-indexeddb": "^6.2.9",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.177.0"
+  }
+}

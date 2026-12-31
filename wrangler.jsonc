@@ -1,0 +1,10 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "two-trays",
+  "pages_build_output_dir": "./dist",
+  "compatibility_date": "2026-12-17",
+  "d1_databases": [
+    // Replace the id with the one `wrangler d1 create two-trays` prints. Local runs ignore it.
+    { "binding": "DB", "database_name": "two-trays", "database_id": "00000000-0000-0000-0000-000000000000" }
+  ]
+}
